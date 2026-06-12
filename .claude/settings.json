@@ -1,0 +1,28 @@
+{
+  "enabledPlugins": {
+    "atg@atg": true
+  },
+  "permissions": {
+    "deny": [
+      "Read(./docs/**)",
+      "Read(./README.md)",
+      "Read(./facilitator/**)",
+      "Read(./packages/faults/**)",
+      "Read(./scripts/traffic.ts)"
+    ],
+    "allow": [
+      "Bash(make:*)",
+      "Bash(pnpm install)",
+      "Bash(pnpm -r typecheck)",
+      "Bash(pnpm -r test)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm build)",
+      "Bash(pnpm traffic)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "mcp__atlassian",
+      "mcp__newrelic"
+    ]
+  }
+}

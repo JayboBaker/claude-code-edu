@@ -1,0 +1,17 @@
+# Shipped SSO profile for the course — pointed at by AWS_CONFIG_FILE in the
+# Makefile, so you never have to edit your own ~/.aws/config.
+#
+# This is NOT a secret. The start URL, account id and role name are just
+# config; the real credentials are vended per-login by AWS SSO (a browser
+# OAuth, same shape as the New Relic / Atlassian connectors) and are
+# time-limited. `make login` runs that browser flow against this profile.
+#
+# Prerequisite: your ATG identity must have a Sandbox permission-set
+# assignment in IAM Identity Center. Everyone on the course already does.
+
+[profile sandbox]
+sso_start_url  = https://atg-digital.awsapps.com/start
+sso_region     = eu-west-2
+sso_account_id = 582962404261
+sso_role_name  = AdministratorAccess
+region         = eu-west-2

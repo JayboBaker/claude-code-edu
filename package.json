@@ -1,0 +1,33 @@
+{
+  "name": "claude-code-edu",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "node tools/build.mjs",
+    "traffic": "tsx scripts/traffic.ts",
+    "fault:pick": "tsx scripts/pick-fault.ts"
+  },
+  "devDependencies": {
+    "@cc-edu/faults": "workspace:*",
+    "@types/aws-lambda": "^8.10.145",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.25.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.2.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ],
+    "overrides": {
+      "vite": "^6.0.0"
+    }
+  }
+}

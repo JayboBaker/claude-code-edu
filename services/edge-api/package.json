@@ -1,0 +1,9 @@
+{
+  "name": "@cc-edu/edge-api",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

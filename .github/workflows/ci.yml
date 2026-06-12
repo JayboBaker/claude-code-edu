@@ -1,0 +1,40 @@
+name: ci
+
+# Guards the core invariant of this teaching repo: the seeded fault must ship
+# GREEN past CI (it fails only at runtime). If this ever goes red on main, the
+# whole premise is broken — so typecheck + test + build run on every PR.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Test
+        run: pnpm -r test
+
+      - name: Build (Lambda bundles)
+        run: pnpm build
+
+# Actions are pinned to commit SHAs (with the tag in a trailing comment) to
+# satisfy the org's ALTaB "find-unpinned-actions" security audit.

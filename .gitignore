@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Terraform (match at any depth — there are roots under infra/ and infra/bootstrap/)
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.tfplan
+
+# Lambda packaging
+*.zip
+
+# Per-learner stack pointer written by `make deploy`
+.stack.env
+
+# Caches written by the workflow at runtime
+.claude/validation.md
